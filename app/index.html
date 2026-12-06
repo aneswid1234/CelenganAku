@@ -1460,7 +1460,7 @@
       }
     };
 
-    const THIS_MONTH = "2026-11";
+    const THIS_MONTH = new Date().toLocaleDateString("en-CA").slice(0, 7);
 
     // Default Initial State
     const getDefaultState = () => ({
@@ -2561,7 +2561,7 @@
       const txType = editTx ? editTx.type : type;
       const typeLabel = txType === "income" ? t.typeIncome : txType === "expense" ? t.typeExpense : t.typeTransfer;
       const cats = txType === "income" ? state.categories.income : txType === "expense" ? state.categories.expense : ["Transfer"];
-      const todayIso = "2026-11-20";
+      const todayIso = new Date().toLocaleDateString("en-CA");
 
       openModal(editTx ? t.txEditTitle : t.txAddTitle(typeLabel), `
         <form id="tx-form" class="space-y-4">
@@ -3269,7 +3269,7 @@
           if (!st) return;
           st.friend.installments = st.friend.installments || [];
           if (st.remain > 0) {
-            st.friend.installments.push({ id: uid("in"), amount: Math.round(st.remain), date: "2026-11-20", note: "Pelunasan" });
+            st.friend.installments.push({ id: uid("in"), amount: Math.round(st.remain), date: new Date().toLocaleDateString("en-CA"), note: "Pelunasan" });
           }
           queueBillSave(bill);
           renderSplitBills();
@@ -3333,7 +3333,7 @@
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="field-label">${esc(t.fieldDate)}</label>
-                <input name="date" type="date" class="field" value="2026-11-20" required>
+                <input name="date" type="date" class="field" value="${new Date().toLocaleDateString("en-CA")}" required>
               </div>
               <div>
                 <label class="field-label">${esc(t.fieldNote)}</label>
@@ -3399,7 +3399,7 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="field-label">${esc(t.fieldDate)}</label>
-              <input name="date" type="date" class="field" value="2026-11-20" required>
+              <input name="date" type="date" class="field" value="${new Date().toLocaleDateString("en-CA")}" required>
             </div>
             <div>
               <label class="field-label">${esc(t.fieldCurrency)}</label>
